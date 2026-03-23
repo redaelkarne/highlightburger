@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Highlight Burger – Bewertung</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%94%3C/text%3E%3C/svg%3E"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --flame: #FF6B1A;
+      --flame-deep: #C94B00;
+      --gold: #F5C842;
+      --charcoal: #0E0D0B;
+      --dark: #181614;
+      --surface: #201E1A;
+      --surface2: #2A2622;
+      --text: #F2EDE6;
+      --muted: #8A7F74;
+      --border: rgba(255,107,26,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--charcoal);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO HEADER ── */
+    .hero {
+      width: 100%;
+      position: relative;
+      height: 260px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+      display: block;
+      filter: brightness(0.45) saturate(1.2);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(14,13,11,0.1) 0%, rgba(14,13,11,0.65) 70%, var(--charcoal) 100%);
+    }
+
+    .hero-content {
+      position: absolute;
+      bottom: 24px;
+      left: 0; right: 0;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .logo-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 4px;
+    }
+
+    .logo-flame {
+      width: 32px;
+      height: 32px;
+    }
+
+    .logo-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 46px;
+      letter-spacing: 3px;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .logo-name span { color: var(--flame); }
+
+    .logo-sub {
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── LANG TOGGLE ── */
+    .lang-toggle {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      background: rgba(14,13,11,0.7);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .lang-btn {
+      padding: 6px 14px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--flame);
+      color: #fff;
+    }
+
+    /* ── CARD ── */
+    .card {
+      width: 100%;
+      max-width: 420px;
+      padding: 2rem 1.5rem 2.5rem;
+      flex: 1;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeUp 0.35s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 3px;
+      background: rgba(255,107,26,0.12);
+      color: var(--flame);
+      border: 1px solid rgba(255,107,26,0.3);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 2px;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+      line-height: 1.1;
+    }
+
+    h2 em {
+      font-style: normal;
+      color: var(--flame);
+    }
+
+    .sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+      line-height: 1.6;
+    }
+
+    /* ── STARS ── */
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 0.6rem;
+    }
+
+    .star {
+      font-size: 46px;
+      cursor: pointer;
+      color: var(--surface2);
+      transition: color 0.15s, transform 0.15s, text-shadow 0.15s;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .star.lit {
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(245,200,66,0.5);
+    }
+
+    .star:hover { transform: scale(1.18); }
+
+    .rating-label {
+      text-align: center;
+      font-size: 13px;
+      color: var(--flame);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      min-height: 20px;
+      margin-bottom: 1.4rem;
+      font-weight: 600;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--flame);
+      margin: 0 auto 1.8rem;
+      border-radius: 2px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      width: 100%;
+      padding: 15px;
+      border-radius: 6px;
+      border: none;
+      background: var(--flame);
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:disabled {
+      background: var(--surface2);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .btn-primary:not(:disabled):hover { background: var(--flame-deep); }
+    .btn-primary:not(:disabled):active { transform: scale(0.98); }
+
+    .btn-ghost {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 0.8rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--flame); color: var(--flame); }
+
+    .icon-big { font-size: 56px; text-align: center; margin-bottom: 0.8rem; }
+
+    /* ── THANK YOU ── */
+    .thank-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem 1rem;
+      margin: 1.2rem 0;
+      text-align: center;
+    }
+
+    .thank-strip p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2rem;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .footer span { color: var(--flame); }
+  </style>
+</head>
+<body>
+
+<!-- Hero image header -->
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&q=80&auto=format&fit=crop" alt="Highlight Burger"/>
+  <div class="hero-overlay"></div>
+
+  <!-- Language toggle -->
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-de" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+
+  <div class="hero-content">
+    <div class="logo-line">
+      <svg class="logo-flame" viewBox="0 0 32 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 2C16 2 8 10 8 20C8 24.4 10.2 28.3 13.5 30.5C13.1 29.4 13 28.2 13 27C13 23 15 19.5 16 18C17 19.5 19 23 19 27C19 28.2 18.9 29.4 18.5 30.5C21.8 28.3 24 24.4 24 20C24 10 16 2 16 2Z" fill="#FF6B1A"/>
+        <path d="M16 18C16 18 12 22 12 26C12 28.2 13.8 30 16 30C18.2 30 20 28.2 20 26C20 22 16 18 16 18Z" fill="#F5C842"/>
+      </svg>
+      <div class="logo-name">HIGHLIGHT <span>BURGER</span></div>
+    </div>
+    <div class="logo-sub" data-de="Echte Burger · Echter Geschmack" data-en="Real Burgers · Real Taste">Echte Burger · Echter Geschmack</div>
+  </div>
+</div>
+
+<!-- Card content -->
+<div class="card">
+
+  <!-- SCREEN 1: Rating -->
+  <div id="screen-review" class="screen active">
+    <div style="text-align:center;">
+      <span class="badge" data-de="Deine Meinung zählt" data-en="Your opinion matters">Deine Meinung zählt</span>
+      <h2 data-de="Wie war dein <em>Besuch?</em>" data-en="How was your <em>visit?</em>">Wie war dein <em>Besuch?</em></h2>
+      <p class="sub" data-de="Wähle deine Sterne und lass uns wissen, wie wir abgeschnitten haben." data-en="Pick your stars and let us know how we did.">Wähle deine Sterne und lass uns wissen, wie wir abgeschnitten haben.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="stars" id="stars">
+      <span class="star" data-v="1">★</span>
+      <span class="star" data-v="2">★</span>
+      <span class="star" data-v="3">★</span>
+      <span class="star" data-v="4">★</span>
+      <span class="star" data-v="5">★</span>
+    </div>
+    <div class="rating-label" id="rating-label"></div>
+
+    <button class="btn-primary" id="submit-btn" disabled onclick="submitRating()">
+      <span data-de="ABSENDEN" data-en="SUBMIT">ABSENDEN</span>
+    </button>
+  </div>
+
+  <!-- SCREEN 2b: Low rating → thank you -->
+  <div id="screen-low" class="screen" style="text-align:center;">
+    <div class="icon-big">🙏</div>
+    <span class="badge" data-de="Feedback erhalten" data-en="Feedback received">Feedback erhalten</span>
+    <h2 data-de="Danke für dein <em>Feedback!</em>" data-en="Thanks for your <em>feedback!</em>">Danke für dein <em>Feedback!</em></h2>
+
+    <div class="thank-strip">
+      <p data-de="Es tut uns leid, dass dein Besuch nicht perfekt war. Wir werden hart daran arbeiten, dich beim nächsten Mal besser zu begeistern. Du bist uns wichtig." data-en="We're sorry your visit wasn't perfect. We'll work hard to do better next time. You matter to us.">
+        Es tut uns leid, dass dein Besuch nicht perfekt war. Wir werden hart daran arbeiten, dich beim nächsten Mal besser zu begeistern. Du bist uns wichtig.
+      </p>
+    </div>
+
+    <button class="btn-ghost" onclick="reset()" data-de="Nochmal bewerten" data-en="Rate again">Nochmal bewerten</button>
+  </div>
+
+</div>
+
+<div class="footer">
+  <span>Highlight Burger</span> &nbsp;·&nbsp; <span data-de="Danke für deinen Besuch" data-en="Thanks for your visit">Danke für deinen Besuch</span> &nbsp;·&nbsp; 🔥
+</div>
+
+<script>
+  // ─── CONFIG ───────────────────────────────────────
+  const GMAPS_URL = 'https://search.google.com/local/writereview?placeid=ChIJnz2yUyurbUcRfSv60gk0_7U';
+  // ──────────────────────────────────────────────────
+
+  const ratingLabels = {
+    de: ['', 'Schlecht', 'Naja', 'Okay', 'Sehr gut', 'Ausgezeichnet!'],
+    en: ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent!']
+  };
+
+  let lang = 'de';
+  let selected = 0;
+
+  // ── Language ──
+  function setLang(l) {
+    lang = l;
+    document.getElementById('btn-de').classList.toggle('active', l === 'de');
+    document.getElementById('btn-en').classList.toggle('active', l === 'en');
+    document.documentElement.lang = l;
+
+    document.querySelectorAll('[data-de]').forEach(el => {
+      const txt = el.getAttribute('data-' + l);
+      if (txt) el.innerHTML = txt;
+    });
+
+    if (selected > 0) {
+      document.getElementById('rating-label').textContent = ratingLabels[lang][selected];
+    }
+  }
+
+  // ── Stars ──
+  const stars = document.querySelectorAll('.star');
+
+  stars.forEach(s => {
+    s.addEventListener('mouseenter', () => highlight(+s.dataset.v));
+    s.addEventListener('mouseleave', () => highlight(selected));
+    s.addEventListener('click', () => {
+      selected = +s.dataset.v;
+      highlight(selected);
+      document.getElementById('submit-btn').disabled = false;
+      document.getElementById('rating-label').textContent = ratingLabels[lang][selected];
+    });
+  });
+
+  function highlight(n) {
+    stars.forEach(s => s.classList.toggle('lit', +s.dataset.v <= n));
+  }
+
+  // ── Screens ──
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  // ── Maps ──
+  function goToMaps() {
+    window.location.href = GMAPS_URL;
+  }
+
+  function submitRating() {
+    if (selected > 3) {
+      goToMaps();
+    } else {
+      show('screen-low');
+    }
+  }
+
+  function reset() {
+    selected = 0;
+    highlight(0);
+    document.getElementById('submit-btn').disabled = true;
+    document.getElementById('rating-label').textContent = '';
+    show('screen-review');
+  }
+
+</script>
+</body>
+</html>
